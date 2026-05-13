@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Lunar | The Infrastructure of Opportunity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for high-end UI elements -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        lunar: {
+                            dark: '#050505',
+                            card: '#0a0a0a',
+                            border: '#1f1f1f',
+                            text: '#a1a1aa',
+                            white: '#f4f4f5',
+                            cyan: '#00F0FF',
+                            purple: '#8A2BE2',
+                            teal: '#00ffcc'
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-pattern': 'linear-gradient(to right, #1f1f1f 1px, transparent 1px), linear-gradient(to bottom, #1f1f1f 1px, transparent 1px)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+        .bg-grid {
+            background-size: 50px 50px;
+            mask-image: linear-gradient(to bottom, transparent, black, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+        }
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30,30,30,0.6) 0%, rgba(10,10,10,0.8) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .text-glow-cyan { text-shadow: 0 0 20px rgba(0, 240, 255, 0.5); }
+        .text-glow-purple { text-shadow: 0 0 20px rgba(138, 43, 226, 0.5); }
+        
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00F0FF; }
+    </style>
+</head>
+<body class="antialiased selection:bg-lunar-cyan selection:text-black">
+
+    <!-- Grid Background -->
+    <div class="fixed inset-0 z-[-1] bg-hero-pattern bg-grid opacity-20 pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-lunar-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-lunar-cyan to-lunar-purple flex items-center justify-center font-bold text-black font-display">L</div>
+                    <span class="font-display font-bold text-xl tracking-widest text-white uppercase">Team Lunar</span>
+                </div>
+                <div class="hidden lg:flex space-x-8 text-sm font-semibold tracking-wide text-lunar-text">
+                    <a href="#problem" class="hover:text-lunar-cyan transition-colors">The Problem</a>
+                    <a href="#simplifier" class="hover:text-lunar-cyan transition-colors">Concept 101</a>
+                    <a href="#root-cause" class="hover:text-lunar-cyan transition-colors">Root Cause</a>
+                    <a href="#solutions" class="hover:text-lunar-cyan transition-colors">Our Solutions</a>
+                    <a href="#testing" class="hover:text-lunar-cyan transition-colors">Testing</a>
+                    <a href="#team" class="hover:text-lunar-cyan transition-colors">Team</a>
+                </div>
+                <a href="#pitch" class="hidden md:block px-6 py-2 rounded-full bg-white text-black font-bold hover:scale-105 transition-transform">The Pitch</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative pt-40 pb-32 min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-lunar-cyan/20 rounded-full blur-[150px] pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/4 w-[600px] h-[600px] bg-lunar-purple/20 rounded-full blur-[150px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10 reveal active">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-lunar-cyan/30 bg-lunar-cyan/10 text-lunar-cyan text-xs font-bold uppercase tracking-widest mb-8">
+                <i class="ph ph-rocket-launch text-lg"></i> Reimagining Urban Wealth
+            </div>
+            <h1 class="text-6xl md:text-8xl font-display font-black text-white leading-[1.1] mb-8">
+                The Invisible Barrier <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-lunar-cyan via-white to-lunar-purple text-glow-cyan">To Prosperity.</span>
+            </h1>
+            <p class="mt-6 max-w-3xl mx-auto text-xl md:text-2xl text-lunar-text font-light leading-relaxed">
+                We design systems that bridge the gap between decaying physical infrastructure and community economic empowerment. 
+            </p>
+            <div class="mt-12 flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#simplifier" class="px-8 py-4 rounded-full bg-white text-black font-bold text-lg hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all">Understand the Concept</a>
+                <a href="#solutions" class="px-8 py-4 rounded-full glass-panel border border-lunar-border text-white font-bold text-lg hover:border-lunar-cyan transition-all flex items-center justify-center gap-2">View Our Solutions <i class="ph ph-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. CONCEPT 101: EXPLAIN LIKE I'M 5 -->
+    <section id="simplifier" class="py-32 bg-lunar-card border-y border-lunar-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-sm font-bold text-lunar-purple uppercase tracking-widest mb-2">Concept 101</h2>
+                <h3 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">What does this actually mean?</h3>
+                <p class="text-xl text-lunar-text max-w-3xl mx-auto">"Socio-Economic Stability & Infrastructure" sounds like a college textbook. Let's break it down so anyone can understand it.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                <!-- Concept Breakdown -->
+                <div class="space-y-8">
+                    <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-lunar-cyan/10 rounded-full blur-2xl group-hover:bg-lunar-cyan/20 transition-all"></div>
+                        <h4 class="text-2xl font-display font-bold text-white mb-4 flex items-center gap-3">
+                            <i class="ph ph-wallet text-3xl text-lunar-cyan"></i> Part 1: Socio-Economic Stability
+                        </h4>
+                        <p class="text-lunar-text leading-relaxed">
+                            <strong>In simple words:</strong> Having a steady job, being able to afford groceries, and having a fair chance to grow your wealth. It means a community isn't constantly struggling to survive day-to-day.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-lunar-purple/10 rounded-full blur-2xl group-hover:bg-lunar-purple/20 transition-all"></div>
+                        <h4 class="text-2xl font-display font-bold text-white mb-4 flex items-center gap-3">
+                            <i class="ph ph-bridge text-3xl text-lunar-purple"></i> Part 2: Infrastructure
+                        </h4>
+                        <p class="text-lunar-text leading-relaxed">
+                            <strong>In simple words:</strong> The physical "bones" of a city. The roads you drive on, the buses you take to work, the internet you use to apply for jobs, and the streetlights that keep you safe.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- The Connection (The Problem) -->
+                <div class="glass-card p-10 rounded-3xl border border-lunar-cyan/30 bg-gradient-to-b from-lunar-card to-lunar-cyan/5">
+                    <h4 class="text-3xl font-display font-bold text-white mb-6">The Connection (Why we are here)</h4>
+                    <p class="text-lg text-lunar-text mb-6 leading-relaxed">
+                        Imagine you are offered a great job across town, but the bus stop near your house is broken, dangerous, and the bus never comes on time. You lose the job. 
+                    </p>
+                    <p class="text-lg text-lunar-white mb-8 font-semibold">
+                        When the "bones" (infrastructure) are broken, the "money and jobs" (economy) cannot flow. <span class="text-lunar-cyan">Bad infrastructure creates poverty.</span> Our project aims to fix this vicious cycle.
+                    </p>
+                    <div class="p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex gap-4 items-start">
+                        <i class="ph ph-warning-circle text-2xl text-red-400"></i>
+                        <p class="text-sm text-red-200">Our research showed that lower-income neighborhoods wait <strong>3x longer</strong> for basic road and transit repairs compared to wealthy areas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TIMELINE: HOW WE GOT HERE -->
+    <section id="timeline" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-sm font-bold text-lunar-purple uppercase tracking-widest mb-2">Our Methodology</h2>
+                <h3 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">The 5-Week Journey</h3>
+                <p class="text-xl text-lunar-text max-w-3xl mx-auto">We didn't just guess the solution. We followed a strict, data-driven design thinking process.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 reveal">
+                <!-- Week 1 -->
+                <div class="glass-card p-6 rounded-2xl border-t-2 border-t-[#333] hover:border-t-lunar-cyan transition-colors">
+                    <div class="text-5xl font-black text-lunar-border mb-4">01</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Empathy Mapping</h4>
+                    <p class="text-sm text-lunar-text">We stopped looking at maps and started talking to people. We mapped out how broken streetlights and lack of Wi-Fi literally cost people their jobs.</p>
+                </div>
+                <!-- Week 2 -->
+                <div class="glass-card p-6 rounded-2xl border-t-2 border-t-[#333] hover:border-t-lunar-cyan transition-colors">
+                    <div class="text-5xl font-black text-lunar-border mb-4">02</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Field Research</h4>
+                    <p class="text-sm text-lunar-text">We went on-site. We realized the problem wasn't a lack of money in the city budget, but a massive delay in how the city discovers and fixes local issues.</p>
+                </div>
+                <!-- Week 3 -->
+                <div class="glass-card p-6 rounded-2xl border-t-2 border-t-[#333] hover:border-t-lunar-cyan transition-colors">
+                    <div class="text-5xl font-black text-lunar-border mb-4">03</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Root Cause</h4>
+                    <p class="text-sm text-lunar-text">We built Fishbone diagrams. We discovered the "Fix-It Loop" was broken. Citizens report issues, the city takes months to hire contractors, the community suffers.</p>
+                </div>
+                <!-- Week 4 -->
+                <div class="glass-card p-6 rounded-2xl border-t-2 border-t-[#333] hover:border-t-lunar-cyan transition-colors">
+                    <div class="text-5xl font-black text-lunar-border mb-4">04</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Crazy 8s Ideation</h4>
+                    <p class="text-sm text-lunar-text">We locked ourselves in a room with a whiteboard. We generated over 50 wild ideas—from drones fixing potholes to community-owned solar grids.</p>
+                </div>
+                <!-- Week 5 -->
+                <div class="glass-card p-6 rounded-2xl border-t-2 border-t-lunar-cyan bg-lunar-cyan/5">
+                    <div class="text-5xl font-black text-lunar-cyan/30 mb-4">05</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Final Prototypes</h4>
+                    <p class="text-sm text-lunar-text">We filtered the 50 ideas down to the 2 most realistic, high-impact concepts that can actually be built today. We defined how to test them.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ROOT CAUSE & BRAINSTORMING (Visual Evidence) -->
+    <section id="root-cause" class="py-32 bg-lunar-card border-y border-lunar-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-bold text-lunar-purple uppercase tracking-widest mb-2">The Evidence</h2>
+                <h3 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Diagnosing the Disease</h3>
+                <p class="text-xl text-lunar-text max-w-3xl mx-auto">Before we could invent a cure, we had to find the disease. Here is our raw whiteboard data where we mapped the root causes.</p>
+            </div>
+
+            <!-- Deep Dive Breakdown -->
+            <div class="grid lg:grid-cols-3 gap-8 mb-16 reveal">
+                <div class="col-span-2 grid grid-cols-2 gap-4">
+                    <img src="Root Cause Analysis Diagram (1).jpg" alt="Root Cause 1" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542626991-cbc4e32524cc?auto=format&fit=crop&w=800&q=80'" class="w-full h-64 object-cover rounded-2xl border border-lunar-border grayscale hover:grayscale-0 transition-all duration-500">
+                    <img src="Root Cause Analysis Diagram (2).jpg" alt="Root Cause 2" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80'" class="w-full h-64 object-cover rounded-2xl border border-lunar-border grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-center">
+                    <h4 class="text-2xl font-bold text-white mb-4">The "Aha!" Moment</h4>
+                    <p class="text-lunar-text mb-4">While analyzing these diagrams, we realized something massive: <strong>The city spends millions on big outside contractors to fix local issues.</strong></p>
+                    <p class="text-lunar-white font-semibold">What if we gave that repair money directly to the unemployed people living in that exact neighborhood?</p>
+                </div>
+            </div>
+
+            <!-- Brainstorming Chaos -->
+            <div class="reveal mt-32">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-display font-bold text-white mb-4">From Chaos to Clarity</h3>
+                    <p class="text-lunar-text">Our raw brainstorming boards. 50+ ideas mapped, debated, and filtered.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="relative group rounded-xl overflow-hidden border border-lunar-border">
+                        <img src="Screenshot 2026-05-11 222937.png" alt="Brainstorming" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80'" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4 text-center">
+                            <span class="text-white font-bold">Ideation Phase 1</span>
+                        </div>
+                    </div>
+                    <div class="relative group rounded-xl overflow-hidden border border-lunar-border">
+                        <img src="Screenshot 2026-05-12 103312.png" alt="Brainstorming" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512758684051-ce17a9ad2429?auto=format&fit=crop&w=600&q=80'" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4 text-center">
+                            <span class="text-white font-bold">Mind Mapping</span>
+                        </div>
+                    </div>
+                    <div class="relative group rounded-xl overflow-hidden border border-lunar-border">
+                        <img src="Screenshot 2026-05-12 101240.png" alt="Brainstorming" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80'" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4 text-center">
+                            <span class="text-white font-bold">Crazy 8s Output</span>
+                        </div>
+                    </div>
+                    <div class="relative group rounded-xl overflow-hidden border border-lunar-border">
+                        <img src="data:image/jpeg;base64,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" alt="Brainstorming" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80'" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4 text-center">
+                            <span class="text-white font-bold">Concept Filtering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FINAL SOLUTIONS (The Pitch) -->
+    <section id="solutions" class="py-32 relative overflow-hidden">
+        <div class="absolute right-0 top-1/4 w-[800px] h-[800px] bg-lunar-cyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <div class="inline-block px-4 py-1 rounded-full bg-lunar-purple/20 text-lunar-purple font-bold text-sm mb-4 border border-lunar-purple/30">THE PITCH</div>
+                <h2 class="text-5xl md:text-6xl font-display font-black text-white mb-6">Our Final Concepts</h2>
+                <p class="text-xl text-lunar-text max-w-3xl mx-auto">We aren't just proposing ideas; we are proposing new socio-economic systems. Here are the two award-winning concepts moving into production.</p>
+            </div>
+
+            <!-- Concept 1 -->
+            <div class="glass-card rounded-3xl p-8 md:p-12 mb-12 border-t-4 border-t-lunar-cyan reveal relative overflow-hidden">
+                <i class="ph ph-intersect absolute -right-10 -top-10 text-[200px] text-white/5"></i>
+                <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-lunar-cyan/20 flex items-center justify-center border border-lunar-cyan/50 text-lunar-cyan">
+                                <i class="ph ph-hard-hat text-3xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl font-display font-bold text-white">The "Micro-Grid" Task Hub</h3>
+                                <p class="text-lunar-cyan font-semibold">Decentralized Neighborhood Repair</p>
+                            </div>
+                        </div>
+                        <p class="text-lg text-lunar-text mb-6">
+                            <strong>Think of it as Uber for civic maintenance.</strong> Right now, when a park bench breaks or a pothole opens, the city hires a massive outside company months later. Our digital app changes that.
+                        </p>
+                        <p class="text-lg text-lunar-text mb-8">
+                            The app takes the city's maintenance budget and posts micro-jobs directly to the unemployed residents of that specific neighborhood. Local people get paid immediately to fix their own community.
+                        </p>
+                    </div>
+                    <div class="bg-black/50 p-6 rounded-2xl border border-lunar-border">
+                        <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Before vs After</h4>
+                        <div class="space-y-4">
+                            <div class="flex gap-4 items-start p-4 bg-red-500/10 rounded-xl border border-red-500/20">
+                                <i class="ph ph-x-circle text-red-500 text-2xl mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-red-200">Before (The Old Way)</p>
+                                    <p class="text-sm text-red-200/70">City money leaves the neighborhood. Infrastructure stays broken for months. Locals remain unemployed.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start p-4 bg-lunar-cyan/10 rounded-xl border border-lunar-cyan/30">
+                                <i class="ph ph-check-circle text-lunar-cyan text-2xl mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-lunar-cyan">After (Our Concept)</p>
+                                    <p class="text-sm text-lunar-cyan/70">Wealth is injected directly into locals' pockets. Neighborhoods are fixed in days. Pride is restored.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Concept 2 -->
+            <div class="glass-card rounded-3xl p-8 md:p-12 border-t-4 border-t-lunar-purple reveal relative overflow-hidden">
+                <i class="ph ph-broadcast absolute -left-10 -bottom-10 text-[200px] text-white/5"></i>
+                <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
+                    <div class="order-2 md:order-1 bg-black/50 p-6 rounded-2xl border border-lunar-border">
+                        <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Key Features</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-lunar-purple/20 flex items-center justify-center text-lunar-purple shrink-0 mt-1"><i class="ph ph-wifi-high"></i></div>
+                                <div>
+                                    <p class="font-bold text-white">Free High-Speed Wi-Fi Area</p>
+                                    <p class="text-sm text-lunar-text">Allowing locals to apply for jobs and kids to do homework while waiting.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-lunar-purple/20 flex items-center justify-center text-lunar-purple shrink-0 mt-1"><i class="ph ph-sun"></i></div>
+                                <div>
+                                    <p class="font-bold text-white">Solar Device Charging</p>
+                                    <p class="text-sm text-lunar-text">Never lose access to the digital economy due to a dead battery.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-lunar-purple/20 flex items-center justify-center text-lunar-purple shrink-0 mt-1"><i class="ph ph-briefcase"></i></div>
+                                <div>
+                                    <p class="font-bold text-white">Digital Job Board Kiosk</p>
+                                    <p class="text-sm text-lunar-text">Displays localized gig-work and city jobs tailored to the area.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-lunar-purple/20 flex items-center justify-center border border-lunar-purple/50 text-lunar-purple">
+                                <i class="ph ph-bus text-3xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl font-display font-bold text-white">Smart Transit Nodes</h3>
+                                <p class="text-lunar-purple font-semibold">Curing "Transit Deserts"</p>
+                            </div>
+                        </div>
+                        <p class="text-lg text-lunar-text mb-6">
+                            <strong>Turning dead space into digital hubs.</strong> In poor neighborhoods, a bus stop is just a metal pole in the dirt. We are physically redesigning transit stops into multi-purpose socio-economic hubs.
+                        </p>
+                        <p class="text-lg text-lunar-text">
+                            By bridging the digital divide right at the street level, we transform a simple wait for the bus into a moment of connectivity, safety, and economic opportunity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. DEFINE TESTING (Bulletproof validation) -->
+    <section id="testing" class="py-32 bg-lunar-card border-y border-lunar-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal flex flex-col md:flex-row items-end justify-between gap-8">
+                <div class="max-w-3xl">
+                    <h2 class="text-sm font-bold text-lunar-cyan uppercase tracking-widest mb-2">Validation Phase</h2>
+                    <h3 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">How we prove it works.</h3>
+                    <p class="text-xl text-lunar-text">An idea is useless if it fails in the real world. Here is our rigorous, 3-step testing protocol to validate our concepts before writing expensive code or pouring concrete.</p>
+                </div>
+                <div class="bg-green-500/10 border border-green-500/30 rounded-xl p-4 flex items-center gap-3 shrink-0">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    </span>
+                    <span class="text-green-400 font-bold uppercase text-sm tracking-wider">Ready for Testing</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Test 1 -->
+                <div class="glass-card p-8 rounded-2xl reveal hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 bg-lunar-cyan/10 rounded-xl flex items-center justify-center mb-6 text-lunar-cyan border border-lunar-cyan/30 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-device-mobile text-3xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3">1. The Digital Prototype</h4>
+                    <p class="text-lunar-text mb-6">We will build a "fake" clickable version of the Task Hub app in Figma. We will put this in the hands of 10 local gig-workers to see if they can figure out how to accept a job and get paid.</p>
+                    <div class="border-t border-lunar-border pt-4">
+                        <p class="text-xs text-lunar-text uppercase font-bold tracking-wider mb-2">What we are measuring:</p>
+                        <ul class="text-sm text-white space-y-2">
+                            <li class="flex items-center gap-2"><i class="ph ph-check text-lunar-cyan"></i> How fast they complete the task.</li>
+                            <li class="flex items-center gap-2"><i class="ph ph-check text-lunar-cyan"></i> Where they get confused and click wrong.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Test 2 -->
+                <div class="glass-card p-8 rounded-2xl reveal hover:-translate-y-2 transition-transform duration-300 group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-lunar-purple/10 rounded-xl flex items-center justify-center mb-6 text-lunar-purple border border-lunar-purple/30 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-users-three text-3xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3">2. The "Town Hall" Pitch</h4>
+                    <p class="text-lunar-text mb-6">For the physical Transit Nodes, we can't build them secretly. We will take 3D renders and foam models to community leaders and city budget planners to get ripped apart.</p>
+                    <div class="border-t border-lunar-border pt-4">
+                        <p class="text-xs text-lunar-text uppercase font-bold tracking-wider mb-2">What we are measuring:</p>
+                        <ul class="text-sm text-white space-y-2">
+                            <li class="flex items-center gap-2"><i class="ph ph-check text-lunar-purple"></i> Safety concerns from locals.</li>
+                            <li class="flex items-center gap-2"><i class="ph ph-check text-lunar-purple"></i> Budget feasibility from the city.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Test 3 -->
+                <div class="glass-card p-8 rounded-2xl reveal hover:-translate-y-2 transition-transform duration-300 group" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-teal-500/10 rounded-xl flex items-center justify-center mb-6 text-teal-400 border border-teal-500/30 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-magic-wand text-3xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3">3. The "Wizard of Oz" Run</h4>
+                    <p class="text-lunar-text mb-6">Before coding the app, we will manually test the economy. We will find 5 real potholes, find 5 local guys, use a WhatsApp group to assign the work, and pay them in cash.</p>
+                    <div class="border-t border-lunar-border pt-4">
+                        <p class="text-xs text-lunar-text uppercase font-bold tracking-wider mb-2">What we are measuring:</p>
+                        <ul class="text-sm text-white space-y-2">
+                            <li class="flex items-center gap-2"><i class="ph ph-check text-teal-400"></i> Does the economic loop actually work?</li>
+                            <li class="flex items-center gap-2"><i class="ph ph-check text-teal-400"></i> Quality of the repair work done.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. THE TEAM SECTION -->
+    <section id="team" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-sm font-bold text-lunar-cyan uppercase tracking-widest mb-2">The Architects</h2>
+                <h3 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Team Lunar</h3>
+                <div class="w-24 h-1 bg-gradient-to-r from-lunar-cyan to-lunar-purple mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6 justify-center text-center reveal">
+                <!-- Team Leader (Takes up more space) -->
+                <div class="col-span-2 md:col-span-4 lg:col-span-7 flex justify-center mb-8">
+                    <div class="glass-card p-8 rounded-3xl w-full max-w-lg transform hover:-translate-y-2 transition-transform duration-300 border-b-4 border-b-lunar-cyan">
+                        <div class="w-24 h-24 mx-auto bg-gradient-to-br from-lunar-cyan to-lunar-purple rounded-full flex items-center justify-center text-black font-display font-bold text-3xl mb-4 shadow-[0_0_30px_rgba(0,240,255,0.3)]">PD</div>
+                        <h3 class="text-2xl font-display font-bold text-white">P. Dheeraj</h3>
+                        <p class="inline-block mt-2 px-4 py-1 bg-lunar-cyan/20 text-lunar-cyan rounded-full text-sm font-bold uppercase tracking-wider">Team Leader</p>
+                    </div>
+                </div>
+                
+                <!-- Members -->
+                <div class="glass-card p-6 rounded-2xl transform hover:-translate-y-2 transition-transform duration-300 col-span-2 md:col-span-2 lg:col-span-2">
+                    <div class="w-16 h-16 mx-auto bg-[#1f1f1f] rounded-full mb-4 border border-lunar-border flex items-center justify-center"><i class="ph ph-user text-2xl text-lunar-text"></i></div>
+                    <h3 class="text-lg font-bold text-white">K. Srishanth Reddy</h3>
+                    <p class="text-lunar-text text-sm mt-1">Core Member</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl transform hover:-translate-y-2 transition-transform duration-300 col-span-2 md:col-span-2 lg:col-span-2">
+                    <div class="w-16 h-16 mx-auto bg-[#1f1f1f] rounded-full mb-4 border border-lunar-border flex items-center justify-center"><i class="ph ph-user text-2xl text-lunar-text"></i></div>
+                    <h3 class="text-lg font-bold text-white">G. Snehansh</h3>
+                    <p class="text-lunar-text text-sm mt-1">Core Member</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl transform hover:-translate-y-2 transition-transform duration-300 col-span-2 md:col-span-2 lg:col-span-3 lg:w-4/5 lg:mx-auto">
+                    <div class="w-16 h-16 mx-auto bg-[#1f1f1f] rounded-full mb-4 border border-lunar-border flex items-center justify-center"><i class="ph ph-user text-2xl text-lunar-text"></i></div>
+                    <h3 class="text-lg font-bold text-white">J. Vamshi</h3>
+                    <p class="text-lunar-text text-sm mt-1">Core Member</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl transform hover:-translate-y-2 transition-transform duration-300 col-span-2 md:col-span-2 lg:col-span-2 lg:col-start-2">
+                    <div class="w-16 h-16 mx-auto bg-[#1f1f1f] rounded-full mb-4 border border-lunar-border flex items-center justify-center"><i class="ph ph-user text-2xl text-lunar-text"></i></div>
+                    <h3 class="text-lg font-bold text-white">R. Harshith Varma</h3>
+                    <p class="text-lunar-text text-sm mt-1">Core Member</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl transform hover:-translate-y-2 transition-transform duration-300 col-span-2 md:col-span-2 lg:col-span-2">
+                    <div class="w-16 h-16 mx-auto bg-[#1f1f1f] rounded-full mb-4 border border-lunar-border flex items-center justify-center"><i class="ph ph-user text-2xl text-lunar-text"></i></div>
+                    <h3 class="text-lg font-bold text-white">S. Akshith</h3>
+                    <p class="text-lunar-text text-sm mt-1">Core Member</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl transform hover:-translate-y-2 transition-transform duration-300 col-span-2 md:col-span-4 lg:col-span-2 lg:col-start-6 lg:row-start-2">
+                    <div class="w-16 h-16 mx-auto bg-[#1f1f1f] rounded-full mb-4 border border-lunar-border flex items-center justify-center"><i class="ph ph-user text-2xl text-lunar-text"></i></div>
+                    <h3 class="text-lg font-bold text-white">Y. Vinay Reddy</h3>
+                    <p class="text-lunar-text text-sm mt-1">Core Member</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FINAL URL / FOOTER -->
+    <footer class="bg-black py-16 border-t border-lunar-border relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-gradient-to-t from-lunar-cyan/5 to-transparent pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h3 class="text-3xl font-display font-bold text-white mb-2">Final Documentation</h3>
+            <p class="text-lunar-text mb-8">Official submission URL for the Final Prototype Proposal.</p>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-0 max-w-2xl mx-auto">
+                <div class="bg-lunar-card border border-lunar-border border-r-0 sm:rounded-l-2xl sm:rounded-r-none rounded-t-2xl p-4 w-full flex items-center gap-3">
+                    <i class="ph ph-link text-lunar-cyan text-xl"></i>
+                    <input type="text" readonly value="https://teamlunar-infrastructure.dev" class="bg-transparent text-white w-full outline-none font-mono text-sm sm:text-base">
+                </div>
+                <button onclick="navigator.clipboard.writeText('https://teamlunar-infrastructure.dev'); alert('Link Copied to Clipboard!');" class="w-full sm:w-auto bg-lunar-cyan text-black px-8 py-4 font-bold sm:rounded-r-2xl sm:rounded-l-none rounded-b-2xl hover:bg-white transition-colors whitespace-nowrap">
+                    Copy Link
+                </button>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-lunar-border flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-2 text-white font-display font-bold tracking-widest">
+                    <div class="w-6 h-6 rounded-full bg-lunar-cyan flex items-center justify-center text-black text-xs">L</div>
+                    TEAM LUNAR
+                </div>
+                <p class="text-lunar-text text-sm">
+                    &copy; 2026 Socio-Economic Stability & Infrastructure Project.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Reveal Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger once on load
+        });
+    </script>
+</body>
+</html>
